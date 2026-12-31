@@ -68,7 +68,8 @@ NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your-project-id.appspot.com
 NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=123456789
 NEXT_PUBLIC_FIREBASE_APP_ID=1:123456789:web:abc123
 
-NEXT_PUBLIC_ADMIN_PASSWORD=choose_a_strong_password
+SEED_SUPERADMIN_PASSWORD=
+SEED_ADMIN_PASSWORD=
 NEXT_PUBLIC_BASE_URL=http://localhost:3000
 ```
 
@@ -109,7 +110,7 @@ node scripts/seed.js
 ## Part 3 — Admin Panel
 
 1. Go to [http://localhost:3000/admin](http://localhost:3000/admin)
-2. Enter the password you set in `NEXT_PUBLIC_ADMIN_PASSWORD`
+2. Log in as `superadmin` with the password you set in `SEED_SUPERADMIN_PASSWORD` when seeding
 3. You'll see the full dashboard with all 6 tabs
 
 **To create your first campaign:**
@@ -196,7 +197,7 @@ git push -u origin main
 | `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` | From Firebase config |
 | `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID` | From Firebase config |
 | `NEXT_PUBLIC_FIREBASE_APP_ID` | From Firebase config |
-| `NEXT_PUBLIC_ADMIN_PASSWORD` | Your admin password |
+| `SEED_SUPERADMIN_PASSWORD`, `SEED_ADMIN_PASSWORD` | First admin passwords, used only by the seed script |
 | `NEXT_PUBLIC_BASE_URL` | `https://your-domain.vercel.app` |
 
 Now every push to `main` automatically deploys! 🚀
@@ -272,7 +273,7 @@ Then uncomment the Stripe block in `app/api/webhooks/payment/route.js`.
 |---------|----------|
 | `Firebase: Error (auth/invalid-api-key)` | Check `.env.local` — all values must be correct |
 | Campaigns not loading | Check Firestore rules — ensure reads are allowed |
-| Admin panel not working | Verify `NEXT_PUBLIC_ADMIN_PASSWORD` in `.env.local` |
+| Admin panel not working | Check that you ran the seed script with `SEED_SUPERADMIN_PASSWORD` set |
 | Build fails | Run `npm run lint` to find errors |
 | Live ticker not updating | Enable Firestore real-time reads in security rules |
 

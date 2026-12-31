@@ -105,7 +105,7 @@ export default function AdminPage() {
       const h = authHeaders();
       const [campRes, donRes, volRes, conRes, subRes, statRes, pendRes] = await Promise.all([
         fetch('/api/campaigns').then(r=>r.json()),
-        fetch('/api/donations').then(r=>r.json()),
+        fetch('/api/admin/donations?status=all', { headers: h }).then(r=>r.json()),
         fetch('/api/volunteer').then(r=>r.json()).catch(()=>[]),
         fetch('/api/contact').then(r=>r.json()).catch(()=>[]),
         fetch('/api/newsletter/subscribe').then(r=>r.json()).catch(()=>[]),

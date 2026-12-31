@@ -81,14 +81,7 @@ CREATE TABLE IF NOT EXISTS admin_users (
   "createdAt" TIMESTAMPTZ DEFAULT now()
 );
 
--- ── SEED DEFAULT ADMIN USERS ───────────────────────────────────────────────
-INSERT INTO admin_users (username, password, role, "displayName")
-VALUES ('superadmin', 'super123', 'super_admin', 'Super Admin')
-ON CONFLICT (username) DO NOTHING;
-
-INSERT INTO admin_users (username, password, role, "displayName")
-VALUES ('admin', 'admin123', 'admin', 'Admin')
-ON CONFLICT (username) DO NOTHING;
+-- Admin users are created by scripts/seed.js, which hashes their passwords.
 
 -- ── INDEXES FOR PERFORMANCE ────────────────────────────────────────────────
 CREATE INDEX IF NOT EXISTS idx_donations_status ON donations (status);

@@ -35,6 +35,12 @@ export async function POST(request) {
     if (!data.username || !data.password) {
       return NextResponse.json({ error: 'Username and password required' }, { status: 400 });
     }
+    if (typeof data.username !== 'string' || typeof data.password !== 'string' || data.password.length < 8) {
+      return NextResponse.json({ error: 'Password must be at least 8 characters' }, { status: 400 });
+    }
+    if (data.role && !['admin', 'super_admin'].includes(data.role)) {
+      return NextResponse.json({ error: 'Invalid role' }, { status: 400 });
+    }
     const result = await createAdminUser(data);
     return NextResponse.json(result, { status: 201 });
   } catch (e) {

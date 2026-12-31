@@ -1,6 +1,6 @@
 // app/api/admin/donations/route.js
 import { NextResponse } from 'next/server';
-import { authenticateAdmin, updateDonationStatus, submitDonation, getDonationsByStatus } from '@/lib/queries';
+import { authenticateAdmin, updateDonationStatus, submitDonation, getDonationsByStatus, getDonations } from '@/lib/queries';
 
 async function verifyAdmin(request) {
   const username = request.headers.get('x-admin-user');
@@ -9,14 +9,14 @@ async function verifyAdmin(request) {
   return await authenticateAdmin(username, password);
 }
 
-// GET — get donations by status
+// GET — get donations by status (or status=all)
 export async function GET(request) {
   const admin = await verifyAdmin(request);
   if (!admin) return NextResponse.json({ error: 'Admin access required' }, { status: 403 });
 
   const { searchParams } = new URL(request.url);
   const status = searchParams.get('status') || 'pending';
-  const donations = await getDonationsByStatus(status);
+  const donations = status === 'all' ? await getDonations() : await getDonationsByStatus(status);
   return NextResponse.json(donations);
 }
 

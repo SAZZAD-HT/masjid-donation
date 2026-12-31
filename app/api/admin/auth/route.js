@@ -6,7 +6,7 @@ export async function POST(request) {
   try {
     const { username, password } = await request.json();
 
-    if (!username || !password) {
+    if (typeof username !== 'string' || typeof password !== 'string' || !username || !password) {
       return NextResponse.json({ error: 'Username and password required' }, { status: 400 });
     }
 

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getDonations, getDonationsByCampaign, getDonation } from '@/lib/queries';
+import { getDonations, getDonationsByCampaign, getDonation, toPublicDonation } from '@/lib/queries';
 
 export async function GET(request) {
   try {
@@ -11,15 +11,15 @@ export async function GET(request) {
     if (id) {
       const donation = await getDonation(id);
       if (!donation) return NextResponse.json({ error: 'Not found' }, { status: 404 });
-      return NextResponse.json(donation);
+      return NextResponse.json(toPublicDonation(donation));
     }
 
     if (campaignId) {
-      return NextResponse.json(await getDonationsByCampaign(campaignId));
+      return NextResponse.json((await getDonationsByCampaign(campaignId)).map(toPublicDonation));
     }
 
     const donations = await getDonations(limit ? Number(limit) : null);
-    return NextResponse.json(donations);
+    return NextResponse.json(donations.map(toPublicDonation));
   } catch (err) {
     console.error('API Error /api/donations:', err);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });

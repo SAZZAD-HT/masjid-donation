@@ -4,6 +4,7 @@
 
 const { PrismaClient } = require('@prisma/client');
 const crypto = require('crypto');
+const { hashPassword } = require('../lib/password');
 
 const prisma = new PrismaClient();
 
@@ -13,8 +14,8 @@ function genId() {
 
 // ── Admin Users ──────────────────────────────────────────────────────────────
 const adminUsers = [
-  { username: 'superadmin', password: 'Super@2026', role: 'super_admin', displayName: 'Super Admin', email: 'superadmin@alnoormasjid.org' },
-  { username: 'admin',      password: 'Admin@2026', role: 'admin',       displayName: 'Admin',       email: 'admin@alnoormasjid.org' },
+  { username: 'superadmin', password: process.env.SEED_SUPERADMIN_PASSWORD, role: 'super_admin', displayName: 'Super Admin', email: 'superadmin@alnoormasjid.org' },
+  { username: 'admin',      password: process.env.SEED_ADMIN_PASSWORD, role: 'admin',       displayName: 'Admin',       email: 'admin@alnoormasjid.org' },
 ];
 
 // ── Campaigns ────────────────────────────────────────────────────────────────
@@ -93,6 +94,10 @@ const donations = [
 ];
 
 async function seed() {
+  if (adminUsers.some(u => !u.password || u.password.length < 12)) {
+    throw new Error('Set SEED_SUPERADMIN_PASSWORD and SEED_ADMIN_PASSWORD (at least 12 characters each) first.');
+  }
+
   console.log('🕌 Starting Al-Noor Masjid Prisma seed...\n');
 
   // Clear existing data
@@ -106,7 +111,7 @@ async function seed() {
   for (const u of adminUsers) {
     try {
       await prisma.admin_users.create({
-        data: { id: genId(), ...u },
+        data: { id: genId(), ...u, password: hashPassword(u.password) },
       });
       console.log(`  ✅ ${u.username} (${u.role})`);
     } catch (err) {
