@@ -39,6 +39,10 @@ export async function GET(request) {
   }
 }
 
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+}
+
 function unsubscribePage(message, success) {
   return `<!DOCTYPE html>
 <html lang="en">
@@ -62,7 +66,7 @@ function unsubscribePage(message, success) {
   <div class="card">
     <div class="icon">${success ? '✅' : '⚠️'}</div>
     <h1>${success ? 'Unsubscribed' : 'Oops'}</h1>
-    <p>${message}</p>
+    <p>${escapeHtml(message)}</p>
     <a href="/">← Return to Al-Noor Masjid</a>
   </div>
 </body>

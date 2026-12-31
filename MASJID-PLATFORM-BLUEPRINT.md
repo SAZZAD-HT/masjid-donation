@@ -518,7 +518,8 @@ NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=123456789012
 NEXT_PUBLIC_FIREBASE_APP_ID=1:123456789012:web:abc123def456
 
 # Admin Dashboard Password
-NEXT_PUBLIC_ADMIN_PASSWORD=choose_a_strong_password_here
+SEED_SUPERADMIN_PASSWORD=
+SEED_ADMIN_PASSWORD=
 
 # Your domain (used in sitemap, OG tags, unsubscribe links)
 NEXT_PUBLIC_BASE_URL=https://alnoormasjid.org
@@ -821,7 +822,7 @@ Events to listen: `checkout.session.completed`, `payment_intent.succeeded`
 | Volunteer roles | `app/volunteer/page.js` ROLES array |
 | Donation categories | `lib/utils.js` CATEGORY_CONFIG, all `CATEGORIES` arrays in forms |
 | Arabic Bismillah | `components/Footer.js` arabic div |
-| Admin password | `.env.local` NEXT_PUBLIC_ADMIN_PASSWORD |
+| Admin password | admin users table (hashed) |
 | Map embed | `app/contact/page.js` — replace the map placeholder div with a `<iframe>` Google Maps embed |
 
 ---

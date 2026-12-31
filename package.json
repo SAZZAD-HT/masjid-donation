@@ -18,16 +18,21 @@
     "@prisma/client": "^6.5.0",
     "clsx": "^2.1.1",
     "framer-motion": "^11.3.8",
-    "next": "14.2.5",
-    "nodemailer": "^8.0.4",
-    "react": "^18",
-    "react-dom": "^18",
+    "next": "^15.5.31",
+    "nodemailer": "^11.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-hot-toast": "^2.4.1",
     "react-icons": "^5.2.1"
   },
   "devDependencies": {
     "eslint": "^8",
-    "eslint-config-next": "14.2.5",
+    "eslint-config-next": "^15.5.31",
     "prisma": "^6.5.0"
+  },
+  "overrides": {
+    "postcss": "^8.5.35",
+    "effect": "^3.22.6",
+    "deepmerge-ts": "^8.0.0"
   }
 }
